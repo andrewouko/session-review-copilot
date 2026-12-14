@@ -9,7 +9,7 @@ export async function GET() {
     const sessions = await db.session.findMany({
       orderBy: { date: "desc" },
       include: {
-        fellow: { select: { id: true, name: true } },
+        facilitator: { select: { id: true, name: true } },
         analysis: {
           select: {
             riskFlag: true,

@@ -10,7 +10,7 @@ import { getSessionFromCookies } from "@/lib/auth";
 const mockSession = {
   supervisorId: "sup-1",
   name: "Test Supervisor",
-  email: "supervisor@shamiri.org",
+  email: "supervisor@example.com",
   iat: 0,
 };
 

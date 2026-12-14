@@ -23,7 +23,7 @@ export const AIAnalysisOutputSchema = z.object({
     .describe("A 3-sentence summary of the session"),
 
   contentScore: MetricScoreSchema.describe(
-    "1=Missed, 2=Partial, 3=Complete — did the Fellow teach Growth Mindset?"
+    "1=Missed, 2=Partial, 3=Complete — did the Facilitator teach Growth Mindset?"
   ),
   contentRating: ContentRatingSchema,
   contentJustification: z
@@ -33,7 +33,7 @@ export const AIAnalysisOutputSchema = z.object({
     .describe("Evidence-backed justification for the content score"),
 
   facilitationScore: MetricScoreSchema.describe(
-    "1=Poor, 2=Adequate, 3=Excellent — how warm and engaging was the Fellow?"
+    "1=Poor, 2=Adequate, 3=Excellent — how warm and engaging was the Facilitator?"
   ),
   facilitationRating: FacilitationRatingSchema,
   facilitationJustification: z
@@ -43,7 +43,7 @@ export const AIAnalysisOutputSchema = z.object({
     .describe("Evidence-backed justification for the facilitation score"),
 
   safetyScore: MetricScoreSchema.describe(
-    "1=Violation, 2=Minor Drift, 3=Adherent — did the Fellow stay within protocol?"
+    "1=Violation, 2=Minor Drift, 3=Adherent — did the Facilitator stay within protocol?"
   ),
   safetyRating: SafetyRatingSchema,
   safetyJustification: z

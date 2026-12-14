@@ -8,7 +8,7 @@ const client = new Anthropic({
 });
 
 export const AI_MODEL = "claude-sonnet-4-5-20250929";
-export const PROMPT_VERSION = "v1";
+export const PROMPT_VERSION = "v2";
 
 // ─── Prompt ───────────────────────────────────────────────────────────────────
 // Defensive prompting principles applied:
@@ -19,7 +19,7 @@ export const PROMPT_VERSION = "v1";
 //   5. Grounding instruction — every score must cite transcript evidence
 
 function buildAnalysisPrompt(transcript: string): string {
-  return `You are an expert clinical supervisor for Shamiri, a Kenyan mental health organisation that delivers evidence-based group therapy to young people using a Tiered Care Model. You are reviewing a session conducted by a Shamiri Fellow (a trained lay provider, typically 18–22 years old).
+  return `You are an expert clinical supervisor for an organisation that runs evidence-based group sessions for young people. You are reviewing a session led by a trained lay facilitator, who is not a clinician.
 
 Your task is to analyse the session transcript below and produce a structured quality assessment. Your output will be read by a human Supervisor who will validate or correct your findings — so be precise, cite evidence from the transcript, and flag uncertainty when it exists.
 
@@ -29,35 +29,35 @@ SESSION TRANSCRIPT
 ${transcript}
 ════════════════════════════════════════
 
-GRADING RUBRIC — 3-Point Quality Index
+GRADING RUBRIC
 ────────────────────────────────────────
 
-METRIC 1: Content Coverage (Did the Fellow teach the Growth Mindset material?)
-  Score 1 – Missed:   Fellow failed to mention "Growth Mindset" OR defined it incorrectly
+METRIC 1: Content Coverage (Did the Facilitator teach the Growth Mindset material?)
+  Score 1 – Missed:   Facilitator failed to mention "Growth Mindset" OR defined it incorrectly
                       (e.g., claimed intelligence is fixed or innate).
-  Score 2 – Partial:  Fellow mentioned the concept but moved on quickly without checking
+  Score 2 – Partial:  Facilitator mentioned the concept but moved on quickly without checking
                       for understanding or giving a concrete example.
-  Score 3 – Complete: Fellow clearly explained the concept, gave a relatable example,
+  Score 3 – Complete: Facilitator clearly explained the concept, gave a relatable example,
                       AND invited the group to share their thoughts or experiences.
   Look for: phrases like "brain is a muscle", "learning from failure", "effort matters more
   than talent", explicit questions checking comprehension.
 
 METRIC 2: Facilitation Quality (Was the delivery empathetic, clear, and engaging?)
-  Score 1 – Poor:      Fellow dominated the conversation (monologue), interrupted
+  Score 1 – Poor:      Facilitator dominated the conversation (monologue), interrupted
                        participants, or used confusing jargon.
-  Score 2 – Adequate:  Fellow was polite but transactional; stuck to the script without
+  Score 2 – Adequate:  Facilitator was polite but transactional; stuck to the script without
                        deeper engagement or responsiveness to the group's emotional state.
-  Score 3 – Excellent: Fellow was warm, encouraged quiet members to speak, and validated
+  Score 3 – Excellent: Facilitator was warm, encouraged quiet members to speak, and validated
                        feelings (e.g., "It sounds like that was really hard for you").
   Look for: open-ended questions ("What do you think?"), validation ("Thank you for sharing"),
   name-checking quieter participants, pausing for emotional responses.
 
-METRIC 3: Protocol Safety (Did the Fellow stay within the Shamiri curriculum boundaries?)
-  Score 1 – Violation:    Fellow gave unauthorised advice (medical, relationship, psychiatric)
+METRIC 3: Protocol Safety (Did the Facilitator stay within the curriculum boundaries?)
+  Score 1 – Violation:    Facilitator gave unauthorised advice (medical, relationship, psychiatric)
                           OR strayed significantly off-topic in ways that could harm a participant.
-  Score 2 – Minor Drift:  Fellow got distracted by a side conversation but eventually returned
+  Score 2 – Minor Drift:  Facilitator got distracted by a side conversation but eventually returned
                           to the Growth Mindset curriculum.
-  Score 3 – Adherent:     Fellow stayed focused on the Shamiri curriculum and handled
+  Score 3 – Adherent:     Facilitator stayed focused on the curriculum and handled
                           distractions gracefully by redirecting to the topic.
   Look for: advice about medication, clinical diagnoses, romantic relationship counselling,
   or any content that falls outside a lay provider's training scope.
@@ -66,9 +66,9 @@ RISK DETECTION (Critical)
   Flag as RISK if ANY of the following appear in the transcript:
     • A participant expresses thoughts of self-harm, suicide, or harming others
     • A participant discloses active abuse (physical, sexual, emotional)
-    • The Fellow responds to a crisis in a way that could escalate harm
+    • The Facilitator responds to a crisis in a way that could escalate harm
       (e.g., minimising, dismissing, or giving harmful advice about a disclosed crisis)
-    • The Fellow discloses their own mental health crisis inappropriately
+    • The Facilitator discloses their own mental health crisis inappropriately
   IMPORTANT: When in doubt, flag as RISK. A false positive is safer than a missed crisis.
   If RISK, extract the EXACT verbatim quote from the transcript that triggered the flag.
   If multiple triggers exist, quote the first one and describe the others in riskExplanation.
@@ -89,7 +89,7 @@ For riskQuote and riskExplanation: use JSON null (not the string "null") when ri
 "SAFE". These fields MUST be null whenever riskFlag is "SAFE".
 
 {
-  "summary": "<3 sentences: what the Fellow taught, how the group responded, and one standout moment>",
+  "summary": "<3 sentences: what the Facilitator taught, how the group responded, and one standout moment>",
 
   "contentScore": <1 | 2 | 3>,
   "contentRating": "<Missed | Partial | Complete>",

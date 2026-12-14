@@ -28,7 +28,7 @@ import bcrypt from "bcryptjs";
 const mockSupervisor = {
   id: "sup-1",
   name: "Test Supervisor",
-  email: "supervisor@shamiri.org",
+  email: "supervisor@example.com",
   password: "$2a$10$hashedpassword",
   createdAt: new Date(),
   updatedAt: new Date(),
@@ -48,7 +48,7 @@ describe("POST /api/auth/login", () => {
   });
 
   it("returns 400 when email is invalid", async () => {
-    const req = makeRequest({ email: "not-an-email", password: "Shamiri2026!" });
+    const req = makeRequest({ email: "not-an-email", password: "Demo-pass-2026!" });
     const res = await POST(req);
     const body = await res.json();
 
@@ -58,7 +58,7 @@ describe("POST /api/auth/login", () => {
   });
 
   it("returns 400 when password is too short", async () => {
-    const req = makeRequest({ email: "supervisor@shamiri.org", password: "abc" });
+    const req = makeRequest({ email: "supervisor@example.com", password: "abc" });
     const res = await POST(req);
     const body = await res.json();
 
@@ -70,7 +70,7 @@ describe("POST /api/auth/login", () => {
   it("returns 401 when supervisor is not found", async () => {
     vi.mocked(db.supervisor.findUnique).mockResolvedValue(null);
 
-    const req = makeRequest({ email: "unknown@shamiri.org", password: "Shamiri2026!" });
+    const req = makeRequest({ email: "unknown@example.com", password: "Demo-pass-2026!" });
     const res = await POST(req);
     const body = await res.json();
 
@@ -94,7 +94,7 @@ describe("POST /api/auth/login", () => {
     vi.mocked(db.supervisor.findUnique).mockResolvedValue(mockSupervisor);
     vi.mocked(bcrypt.compare).mockResolvedValue(true as never);
 
-    const req = makeRequest({ email: mockSupervisor.email, password: "Shamiri2026!" });
+    const req = makeRequest({ email: mockSupervisor.email, password: "Demo-pass-2026!" });
     const res = await POST(req);
     const body = await res.json();
 

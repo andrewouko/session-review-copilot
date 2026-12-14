@@ -43,14 +43,14 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-shamiri-green-pale via-white to-slate-100 px-4">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-pale via-white to-slate-100 px-4">
       <div className="w-full max-w-sm">
         {/* Logo / Branding */}
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-shamiri-green shadow-lg">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand shadow-lg">
             <SparklesIcon className="h-7 w-7 text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">Shamiri Copilot</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Session Review Copilot</h1>
           <p className="mt-1 text-sm text-slate-500">
             Supervisor session review dashboard
           </p>
@@ -71,7 +71,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="input"
-                placeholder="supervisor@shamiri.org"
+                placeholder="supervisor@example.com"
               />
             </div>
 
@@ -122,7 +122,7 @@ export default function LoginPage() {
         </div>
 
         <p className="mt-6 text-center text-xs text-slate-400">
-          Shamiri Tiered Care Model · Supervisor Portal
+          Supervisor portal
         </p>
       </div>
     </div>

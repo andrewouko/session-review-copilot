@@ -9,10 +9,10 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        shamiri: {
-          green: "#2E7D32",
-          "green-light": "#4CAF50",
-          "green-pale": "#E8F5E9",
+        brand: {
+          DEFAULT: "#2E7D32",
+          light: "#4CAF50",
+          pale: "#E8F5E9",
           amber: "#F59E0B",
           "amber-pale": "#FEF3C7",
           red: "#DC2626",

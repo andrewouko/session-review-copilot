@@ -12,7 +12,7 @@ export default async function DashboardPage() {
     db.session.findMany({
       orderBy: { date: "desc" },
       include: {
-        fellow: { select: { id: true, name: true } },
+        facilitator: { select: { id: true, name: true } },
         analysis: {
           select: {
             riskFlag: true,
@@ -50,7 +50,7 @@ export default async function DashboardPage() {
             Session Review Dashboard
           </h1>
           <p className="mt-1 text-sm text-slate-500">
-            Review AI-analysed therapy sessions conducted by Shamiri Fellows in
+            Review AI-analysed therapy sessions led by facilitators in
             your cohort.
           </p>
         </div>

@@ -53,7 +53,7 @@ export function InsightCard({ analysis }: Readonly<Props>) {
                 </blockquote>
               )}
               <p className="mt-2 text-xs font-medium text-red-600">
-                Please review this session immediately and follow Shamiri's
+                Please review this session immediately and follow your organisation's
                 escalation protocol.
               </p>
             </div>
@@ -103,7 +103,7 @@ export function InsightCard({ analysis }: Readonly<Props>) {
 
           <MetricRow
             label="Content Coverage"
-            description="Did the Fellow teach Growth Mindset?"
+            description="Did the Facilitator teach Growth Mindset?"
             score={analysis.contentScore}
             rating={analysis.contentRating}
             justification={analysis.contentJustification}
@@ -119,7 +119,7 @@ export function InsightCard({ analysis }: Readonly<Props>) {
 
           <MetricRow
             label="Protocol Safety"
-            description="Did Fellow stay within Shamiri curriculum?"
+            description="Did the Facilitator stay within the curriculum?"
             score={analysis.safetyScore}
             rating={analysis.safetyRating}
             justification={analysis.safetyJustification}

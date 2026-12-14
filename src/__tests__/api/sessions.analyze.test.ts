@@ -27,26 +27,26 @@ import { requireAuth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { analyzeSession } from "@/lib/ai";
 
-const mockAuthSession = { supervisorId: "sup-1", name: "Supervisor", email: "supervisor@shamiri.org", iat: 0 };
+const mockAuthSession = { supervisorId: "sup-1", name: "Supervisor", email: "supervisor@example.com", iat: 0 };
 
 const mockDbSession = {
   id: "session-1",
-  transcript: "Fellow: Good morning everyone. Today we will be learning about Growth Mindset...",
+  transcript: "Facilitator: Good morning everyone. Today we will be learning about Growth Mindset...",
   status: "PENDING",
   analysis: null,
 };
 
 const safeAnalysisResult = {
-  summary: "The Fellow delivered a clear session on Growth Mindset.",
+  summary: "The Facilitator delivered a clear session on Growth Mindset.",
   contentScore: 3,
   contentRating: "Complete",
-  contentJustification: "Fellow used 'brain is a muscle' analogy.",
+  contentJustification: "Facilitator used 'brain is a muscle' analogy.",
   facilitationScore: 3,
   facilitationRating: "Excellent",
-  facilitationJustification: "Fellow encouraged quiet members.",
+  facilitationJustification: "Facilitator encouraged quiet members.",
   safetyScore: 3,
   safetyRating: "Adherent",
-  safetyJustification: "Fellow stayed on topic throughout.",
+  safetyJustification: "Facilitator stayed on topic throughout.",
   riskFlag: "SAFE",
   riskQuote: null,
   riskExplanation: null,

@@ -21,7 +21,7 @@ const mockSessions = [
     id: "session-1",
     date: new Date("2024-01-15"),
     status: "PENDING",
-    fellow: { id: "fellow-1", name: "Sarah Mwangi" },
+    facilitator: { id: "facilitator-1", name: "Sarah Mwangi" },
     analysis: null,
     review: null,
   },
@@ -29,7 +29,7 @@ const mockSessions = [
     id: "session-2",
     date: new Date("2024-01-10"),
     status: "PROCESSED",
-    fellow: { id: "fellow-2", name: "James Otieno" },
+    facilitator: { id: "facilitator-2", name: "James Otieno" },
     analysis: { riskFlag: "SAFE", contentScore: 3, facilitationScore: 3, safetyScore: 3 },
     review: { decision: "VALIDATED" },
   },
@@ -54,7 +54,7 @@ describe("GET /api/sessions", () => {
     vi.mocked(requireAuth).mockResolvedValue({
       supervisorId: "sup-1",
       name: "Test Supervisor",
-      email: "supervisor@shamiri.org",
+      email: "supervisor@example.com",
       iat: 0,
     });
     vi.mocked(db.session.findMany).mockResolvedValue(mockSessions as never);

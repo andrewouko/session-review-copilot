@@ -25,11 +25,11 @@ export function Navbar({ supervisorName }: NavbarProps) {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link href="/dashboard" className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-shamiri-green">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand">
             <SparklesIcon className="h-4 w-4 text-white" />
           </div>
           <span className="hidden font-bold text-slate-800 sm:block">
-            Shamiri <span className="text-shamiri-green">Copilot</span>
+            Session Review <span className="text-brand">Copilot</span>
           </span>
         </Link>
 
@@ -41,7 +41,7 @@ export function Navbar({ supervisorName }: NavbarProps) {
             </p>
             <p className="text-xs text-slate-400">Supervisor</p>
           </div>
-          <div className="h-8 w-8 rounded-full bg-shamiri-green flex items-center justify-center text-white text-sm font-bold">
+          <div className="h-8 w-8 rounded-full bg-brand flex items-center justify-center text-white text-sm font-bold">
             {supervisorName.charAt(0)}
           </div>
           <button

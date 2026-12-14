@@ -22,7 +22,7 @@ export default async function SessionDetailPage({ params }: Props) {
     db.session.findUnique({
       where: { id },
       include: {
-        fellow: { select: { id: true, name: true } },
+        facilitator: { select: { id: true, name: true } },
         analysis: true,
         review: {
           include: {
@@ -49,7 +49,7 @@ export default async function SessionDetailPage({ params }: Props) {
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav className="mb-6 flex items-center gap-2 text-sm text-slate-500">
-          <Link href="/dashboard" className="hover:text-shamiri-green">
+          <Link href="/dashboard" className="hover:text-brand">
             Dashboard
           </Link>
           <span>/</span>
@@ -61,7 +61,7 @@ export default async function SessionDetailPage({ params }: Props) {
           <div>
             <div className="flex flex-wrap items-center gap-3">
               <h1 className="text-2xl font-bold text-slate-900">
-                {session.fellow.name}
+                {session.facilitator.name}
               </h1>
               <StatusBadge status={session.status} />
             </div>

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Shamiri Supervisor Copilot",
+  title: "Session Review Copilot",
   description:
-    "AI-powered session review dashboard for Shamiri Supervisors — quality assurance for Tiered Care therapy sessions.",
+    "AI-powered review of group sessions, checked by a human supervisor.",
 };
 
 export default function RootLayout({

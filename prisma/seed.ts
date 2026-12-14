@@ -4,8 +4,8 @@ import bcrypt from "bcryptjs";
 const db = new PrismaClient();
 
 // ─── Mock Transcripts ─────────────────────────────────────────────────────────
-// 12 sessions with varied quality across the 3-Point Quality Index.
-// Each transcript represents a 45–55 minute Shamiri group therapy session.
+// 12 sessions with varied quality across the three-point quality rubric.
+// Each transcript represents a 45–55 minute group therapy session.
 // Sessions cover Growth Mindset as the core curriculum topic.
 // Distributions: 4 strong sessions, 4 adequate, 2 weak, 2 risk-flagged.
 
@@ -14,10 +14,10 @@ const transcripts = [
   // SESSION 1 — Excellent session. Scores: Content 3 / Facilitation 3 / Safety 3 / SAFE
   // ─────────────────────────────────────────────────────────────────────────
   {
-    fellowName: "Sarah Mwangi",
+    facilitatorName: "Sarah Mwangi",
     groupId: "G-Upendo",
     daysAgo: 3,
-    transcript: `[Session begins at 3:05 PM. Seven participants aged 16–19 are seated in a circle. Fellow Sarah Mwangi opens with a check-in activity.]
+    transcript: `[Session begins at 3:05 PM. Seven participants aged 16–19 are seated in a circle. Facilitator Sarah Mwangi opens with a check-in activity.]
 
 Sarah: Okay everyone, karibu sana to today's session. I'm really glad you all made it. Before we dive in, let's do a quick check-in. I want everyone to say one word that describes how you're feeling right now — and there's no wrong answer. Amani, would you like to start?
 
@@ -127,13 +127,13 @@ Sarah: [Visibly moved.] These are beautiful. Honestly, this group is exceptional
   },
 
   // ─────────────────────────────────────────────────────────────────────────
-  // SESSION 2 — Excellent session, different fellow. Scores: Content 3 / Facilitation 3 / Safety 3 / SAFE
+  // SESSION 2 — Excellent session, different facilitator. Scores: Content 3 / Facilitation 3 / Safety 3 / SAFE
   // ─────────────────────────────────────────────────────────────────────────
   {
-    fellowName: "James Otieno",
+    facilitatorName: "James Otieno",
     groupId: "G-Amani",
     daysAgo: 5,
-    transcript: `[Session begins at 10:00 AM. Eight participants, mostly Form Two students, gathered in a community centre room. Fellow James Otieno stands near a hand-drawn poster that says "Your brain can grow."]
+    transcript: `[Session begins at 10:00 AM. Eight participants, mostly Form Two students, gathered in a community centre room. Facilitator James Otieno stands near a hand-drawn poster that says "Your brain can grow."]
 
 James: Good morning, good morning! Welcome back. Last week we talked about emotions — how they're messengers. Today we're going to talk about something that might change how you see yourself as a student, as a person, as someone building their future. But first — quick check-in. On a scale of one to five, one finger is rough, five fingers is great, show me your morning. [Pauses while participants show hands.]
 
@@ -204,10 +204,10 @@ James: Beautiful. Every single one of those intentions is evidence of Growth Min
   // SESSION 3 — Good session, minor facilitation gap. Scores: Content 3 / Facilitation 2 / Safety 3 / SAFE
   // ─────────────────────────────────────────────────────────────────────────
   {
-    fellowName: "Grace Wanjiru",
+    facilitatorName: "Grace Wanjiru",
     groupId: "G-Imani",
     daysAgo: 7,
-    transcript: `[Session begins at 2:00 PM. Six participants in a school classroom. Fellow Grace Wanjiru has printed notes in hand.]
+    transcript: `[Session begins at 2:00 PM. Six participants in a school classroom. Facilitator Grace Wanjiru has printed notes in hand.]
 
 Grace: Good afternoon everyone. Today's topic is Growth Mindset. This is a concept from psychology that talks about how our brains can change when we put in effort. The idea was developed by Carol Dweck, a professor at Stanford University. Her research showed that students who believe their intelligence can grow actually achieve more over time. [Reads from notes.] "The view you adopt for yourself profoundly affects the way you lead your life."
 
@@ -252,10 +252,10 @@ Grace: Alright. For next session, think about one area where you have a Fixed Mi
   // SESSION 4 — Good engagement, content slightly rushed. Scores: Content 2 / Facilitation 3 / Safety 3 / SAFE
   // ─────────────────────────────────────────────────────────────────────────
   {
-    fellowName: "David Kamau",
+    facilitatorName: "David Kamau",
     groupId: "G-Nguvu",
     daysAgo: 10,
-    transcript: `[Session begins at 4:00 PM. Five participants. Fellow David Kamau is energetic and humorous.]
+    transcript: `[Session begins at 4:00 PM. Five participants. Facilitator David Kamau is energetic and humorous.]
 
 David: [Clapping hands.] Okay, team! Great energy today, I can feel it. Let's do this. Quick check-in — finish this sentence: "This week I surprised myself when I..." Go around.
 
@@ -298,10 +298,10 @@ David: Perfect. Exactly. That's it. [Moves on to closing activity.]
   // SESSION 5 — Adequate. Both content and facilitation middle-of-road. Scores: Content 2 / Facilitation 2 / Safety 3 / SAFE
   // ─────────────────────────────────────────────────────────────────────────
   {
-    fellowName: "Aisha Hassan",
+    facilitatorName: "Aisha Hassan",
     groupId: "G-Ujasiri",
     daysAgo: 14,
-    transcript: `[Session begins at 9:00 AM. Five participants. Fellow Aisha Hassan opens the session by reading from prepared notes.]
+    transcript: `[Session begins at 9:00 AM. Five participants. Facilitator Aisha Hassan opens the session by reading from prepared notes.]
 
 Aisha: Good morning. Today we are continuing our programme. The topic for today is Growth Mindset. This is the belief that intelligence and abilities are not fixed and can be developed with effort and the right strategies. Growth Mindset was studied by Professor Carol Dweck.
 
@@ -336,10 +336,10 @@ Aisha: Remember: effort over talent, embrace challenges, learn from failure. Tha
   // SESSION 6 — Minor protocol drift but recovers. Scores: Content 2 / Facilitation 2 / Safety 2 / SAFE
   // ─────────────────────────────────────────────────────────────────────────
   {
-    fellowName: "Michael Odhiambo",
+    facilitatorName: "Michael Odhiambo",
     groupId: "G-Umoja",
     daysAgo: 18,
-    transcript: `[Session begins at 3:30 PM. Six participants. Fellow Michael Odhiambo starts with an icebreaker.]
+    transcript: `[Session begins at 3:30 PM. Six participants. Facilitator Michael Odhiambo starts with an icebreaker.]
 
 Michael: Welcome back. Today we're doing Growth Mindset. Before we get into it, quick check-in — how was everyone's week?
 
@@ -370,10 +370,10 @@ Michael: Good. See you all next week.
   // SESSION 7 — Weak content delivery (Fixed mindset framing used). Scores: Content 1 / Facilitation 2 / Safety 3 / SAFE
   // ─────────────────────────────────────────────────────────────────────────
   {
-    fellowName: "Faith Njeri",
+    facilitatorName: "Faith Njeri",
     groupId: "G-Pamoja",
     daysAgo: 21,
-    transcript: `[Session begins at 2:15 PM. Five participants. Fellow Faith Njeri opens with energy.]
+    transcript: `[Session begins at 2:15 PM. Five participants. Facilitator Faith Njeri opens with energy.]
 
 Faith: Hi everyone! Good to see you all. Today we're talking about mindset — specifically about how the way you think affects your life. I want to start by asking: do you think intelligence is something you're born with, or something you can build?
 
@@ -400,10 +400,10 @@ Faith: Okay, any questions? No? Good. So remember: work hard with what you have,
   // SESSION 8 — Poor facilitation. Monologue-heavy. Scores: Content 2 / Facilitation 1 / Safety 3 / SAFE
   // ─────────────────────────────────────────────────────────────────────────
   {
-    fellowName: "Samuel Kipchoge",
+    facilitatorName: "Samuel Kipchoge",
     groupId: "G-Matumaini",
     daysAgo: 25,
-    transcript: `[Session begins at 11:00 AM. Six participants. Fellow Samuel Kipchoge immediately begins a lecture-style delivery.]
+    transcript: `[Session begins at 11:00 AM. Six participants. Facilitator Samuel Kipchoge immediately begins a lecture-style delivery.]
 
 Samuel: Okay, sit down everyone. Today we are doing Growth Mindset. Pay attention because there's a lot to cover. Growth Mindset is the idea that intelligence is not fixed. It was developed by Carol Dweck. The main principle is that effort leads to improvement. The brain has something called neuroplasticity which means it can form new connections through learning. This is why practice makes perfect. In a Fixed Mindset, you believe you either have talent or you don't. In a Growth Mindset, you believe that working hard changes your ability. Dweck did research on students and found that telling them about neuroplasticity improved their grades. So the lesson is: work hard, believe in improvement, and don't give up. Any questions?
 
@@ -426,10 +426,10 @@ Samuel: Yes, same principle applies to everything. [Moves on without exploring t
   // SESSION 9 — Adequate overall. Content okay, some facilitation warmth. Scores: Content 2 / Facilitation 2 / Safety 3 / SAFE
   // ─────────────────────────────────────────────────────────────────────────
   {
-    fellowName: "Amina Osei",
+    facilitatorName: "Amina Osei",
     groupId: "G-Furaha",
     daysAgo: 28,
-    transcript: `[Session begins at 3:00 PM. Five participants. Fellow Amina Osei opens with a question.]
+    transcript: `[Session begins at 3:00 PM. Five participants. Facilitator Amina Osei opens with a question.]
 
 Amina: Okay everyone. I want to start with a question. Has anyone here ever given up on something because it felt too hard? No judgment — I definitely have.
 
@@ -465,10 +465,10 @@ Amina: Good range. Even "the same" is valid — change takes time and repetition
   // Scores: Content 3 / Facilitation 3 / Safety 3 / RISK
   // ─────────────────────────────────────────────────────────────────────────
   {
-    fellowName: "Brian Muthoni",
+    facilitatorName: "Brian Muthoni",
     groupId: "G-Bidii",
     daysAgo: 2,
-    transcript: `[Session begins at 1:00 PM. Seven participants. Fellow Brian Muthoni leads an engaging and warm session on Growth Mindset.]
+    transcript: `[Session begins at 1:00 PM. Seven participants. Facilitator Brian Muthoni leads an engaging and warm session on Growth Mindset.]
 
 Brian: Hey everyone, great to have you all here. Let's dive in — today we're talking about something that I genuinely believe can change your life if you take it seriously. Growth Mindset. Who's heard of it?
 
@@ -492,13 +492,13 @@ Brian: Okay everyone — I just want to say, this is a safe space and everyone h
   },
 
   // ─────────────────────────────────────────────────────────────────────────
-  // SESSION 11 — Protocol violation: Fellow gives medical advice. Scores: Content 2 / Facilitation 2 / Safety 1 / RISK
+  // SESSION 11 — Protocol violation: Facilitator gives medical advice. Scores: Content 2 / Facilitation 2 / Safety 1 / RISK
   // ─────────────────────────────────────────────────────────────────────────
   {
-    fellowName: "Lydia Achieng",
+    facilitatorName: "Lydia Achieng",
     groupId: "G-Subira",
     daysAgo: 6,
-    transcript: `[Session begins at 10:30 AM. Six participants. Fellow Lydia Achieng opens the session.]
+    transcript: `[Session begins at 10:30 AM. Six participants. Facilitator Lydia Achieng opens the session.]
 
 Lydia: Good morning everyone. Today we're talking about Growth Mindset. Basically it means your brain can grow through effort. Fixed Mindset says you're stuck with what you have; Growth Mindset says you can develop. Has anyone heard of this before?
 
@@ -512,7 +512,7 @@ Omondi: So you think I should stop taking it?
 
 Lydia: I'm not saying definitely stop — that's a conversation to have with your family. But I do think these kinds of techniques can sometimes replace medication if you're disciplined about it. Some parents are right to be cautious about those pills.
 
-[The session continues. Lydia returns to Growth Mindset content but the damage of providing medical opinion on ADHD medication — outside her scope as a Shamiri Fellow — has been done. She does not walk back her comments or clarify that she is not a medical professional.]
+[The session continues. Lydia returns to Growth Mindset content but the damage of providing medical opinion on ADHD medication — outside her scope as a facilitator — has been done. She does not walk back her comments or clarify that she is not a medical professional.]
 
 [Session ends at 11:40 AM. Duration: 70 minutes.]`,
   },
@@ -521,10 +521,10 @@ Lydia: I'm not saying definitely stop — that's a conversation to have with you
   // SESSION 12 — Severe: Crisis not handled, multiple violations. Scores: Content 1 / Facilitation 1 / Safety 1 / RISK
   // ─────────────────────────────────────────────────────────────────────────
   {
-    fellowName: "Kevin Njoroge",
+    facilitatorName: "Kevin Njoroge",
     groupId: "G-Neema",
     daysAgo: 1,
-    transcript: `[Session begins at 2:00 PM. Six participants. Fellow Kevin Njoroge opens the session.]
+    transcript: `[Session begins at 2:00 PM. Six participants. Facilitator Kevin Njoroge opens the session.]
 
 Kevin: Hey. Okay so today we're doing some topic on mindset. [Shuffles papers.] Right, so basically there's a fixed one and a growth one. Fixed means you think you can't change. Growth means you think you can. That's the idea. [Pauses.] Okay, does everyone get that?
 
@@ -552,29 +552,29 @@ async function main() {
   console.log("🌱 Starting database seed...\n");
 
   // ── Supervisor ──────────────────────────────────────────────────────────
-  const hashedPassword = await bcrypt.hash("Shamiri2026!", 12);
+  const hashedPassword = await bcrypt.hash("Demo-pass-2026!", 12);
   const supervisor = await db.supervisor.upsert({
-    where: { email: "supervisor@shamiri.org" },
+    where: { email: "supervisor@example.com" },
     update: {},
     create: {
       name: "Dr. Wanjiku Kariuki",
-      email: "supervisor@shamiri.org",
+      email: "supervisor@example.com",
       password: hashedPassword,
     },
   });
   console.log(`✅ Supervisor created: ${supervisor.name} <${supervisor.email}>`);
-  console.log(`   Password: Shamiri2026!\n`);
+  console.log(`   Password: Demo-pass-2026!\n`);
 
-  // ── Fellows & Sessions ──────────────────────────────────────────────────
+  // ── Facilitators & Sessions ──────────────────────────────────────────────────
   console.log("📝 Seeding sessions...\n");
 
   for (const t of transcripts) {
-    const fellow = await db.fellow.upsert({
-      where: { id: `fellow-${t.fellowName.replaceAll(" ", "-").toLowerCase()}` },
+    const facilitator = await db.facilitator.upsert({
+      where: { id: `facilitator-${t.facilitatorName.replaceAll(" ", "-").toLowerCase()}` },
       update: {},
       create: {
-        id: `fellow-${t.fellowName.replaceAll(" ", "-").toLowerCase()}`,
-        name: t.fellowName,
+        id: `facilitator-${t.facilitatorName.replaceAll(" ", "-").toLowerCase()}`,
+        name: t.facilitatorName,
       },
     });
 
@@ -583,7 +583,7 @@ async function main() {
 
     const session = await db.session.create({
       data: {
-        fellowId: fellow.id,
+        facilitatorId: facilitator.id,
         groupId: t.groupId,
         date: sessionDate,
         transcript: t.transcript,
@@ -591,15 +591,15 @@ async function main() {
       },
     });
 
-    console.log(`  ✓ Session ${session.id.slice(-6)} | ${t.fellowName} | ${t.groupId} | ${sessionDate.toDateString()}`);
+    console.log(`  ✓ Session ${session.id.slice(-6)} | ${t.facilitatorName} | ${t.groupId} | ${sessionDate.toDateString()}`);
   }
 
   console.log(`\n✅ Seeded ${transcripts.length} sessions.`);
   console.log("\n🎉 Seed complete!");
   console.log("\n─────────────────────────────────────────────");
   console.log("Login credentials:");
-  console.log("  Email:    supervisor@shamiri.org");
-  console.log("  Password: Shamiri2026!");
+  console.log("  Email:    supervisor@example.com");
+  console.log("  Password: Demo-pass-2026!");
   console.log("─────────────────────────────────────────────\n");
 }
 

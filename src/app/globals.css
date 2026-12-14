@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --shamiri-green: #2E7D32;
+    --brand: #2E7D32;
   }
 
   html {
@@ -18,7 +18,7 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-shamiri-green px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-secondary {
@@ -34,7 +34,7 @@
   }
 
   .input {
-    @apply w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm transition focus:border-shamiri-green focus:outline-none focus:ring-2 focus:ring-shamiri-green/20;
+    @apply w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm transition focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20;
   }
 
   .label {

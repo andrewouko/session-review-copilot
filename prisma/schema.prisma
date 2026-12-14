@@ -8,12 +8,12 @@ datasource db {
 }
 
 // ─── Supervisor ───────────────────────────────────────────────────────────────
-// A semi-professional overseeing multiple Fellows in the Tiered Care Model.
+// A semi-professional overseeing multiple Facilitators in the programme.
 model Supervisor {
   id        String   @id @default(cuid())
   name      String
   email     String   @unique
-  password  String   // bcrypt hash — never stored in plaintext
+  password  String // bcrypt hash — never stored in plaintext
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -22,9 +22,9 @@ model Supervisor {
   @@map("supervisors")
 }
 
-// ─── Fellow ───────────────────────────────────────────────────────────────────
-// A lay provider (18–22 yrs) who delivers group therapy sessions.
-model Fellow {
+// ─── Facilitator ───────────────────────────────────────────────────────────────────
+// A trained lay facilitator who delivers group therapy sessions.
+model Facilitator {
   id        String   @id @default(cuid())
   name      String
   createdAt DateTime @default(now())
@@ -32,27 +32,27 @@ model Fellow {
 
   sessions Session[]
 
-  @@map("fellows")
+  @@map("fellows") // the table keeps its first name, so no migration is needed
 }
 
 // ─── Session ──────────────────────────────────────────────────────────────────
 // A recorded group therapy session. The transcript is the raw source of truth
 // that the AI engine analyses.
 model Session {
-  id         String        @id @default(cuid())
-  fellowId   String
-  fellow     Fellow        @relation(fields: [fellowId], references: [id], onDelete: Cascade)
-  groupId    String        // e.g. "G-Alpha", denormalised for quick display
-  date       DateTime
-  transcript String        @db.Text
-  status     SessionStatus @default(PENDING)
-  createdAt  DateTime      @default(now())
-  updatedAt  DateTime      @updatedAt
+  id            String        @id @default(cuid())
+  facilitatorId String        @map("fellowId")
+  facilitator   Facilitator   @relation(fields: [facilitatorId], references: [id], onDelete: Cascade)
+  groupId       String // e.g. "G-Alpha", denormalised for quick display
+  date          DateTime
+  transcript    String        @db.Text
+  status        SessionStatus @default(PENDING)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
 
   analysis Analysis?
   review   Review?
 
-  @@index([fellowId])
+  @@index([facilitatorId])
   @@index([groupId])
   @@index([status])
   @@map("sessions")
@@ -60,7 +60,7 @@ model Session {
 
 // ─── Analysis ─────────────────────────────────────────────────────────────────
 // AI-generated insight for a session. One-to-one with Session.
-// Scores follow the Shamiri 3-Point Quality Index.
+// Scores follow the three-point quality rubric.
 model Analysis {
   id        String   @id @default(cuid())
   sessionId String   @unique
@@ -72,17 +72,17 @@ model Analysis {
   summary String @db.Text // 3-sentence session overview
 
   // ── Metric 1: Content Coverage ──
-  contentScore         Int    // 1 | 2 | 3
+  contentScore         Int // 1 | 2 | 3
   contentRating        String // "Missed" | "Partial" | "Complete"
   contentJustification String @db.Text
 
   // ── Metric 2: Facilitation Quality ──
-  facilitationScore         Int    // 1 | 2 | 3
+  facilitationScore         Int // 1 | 2 | 3
   facilitationRating        String // "Poor" | "Adequate" | "Excellent"
   facilitationJustification String @db.Text
 
   // ── Metric 3: Protocol Safety ──
-  safetyScore         Int    // 1 | 2 | 3
+  safetyScore         Int // 1 | 2 | 3
   safetyRating        String // "Violation" | "Minor Drift" | "Adherent"
   safetyJustification String @db.Text
 
@@ -92,10 +92,10 @@ model Analysis {
   riskExplanation String?  @db.Text // reasoning behind the flag
 
   // ── Meta ──
-  aiModel         String  // model string used for transparency
-  promptVersion   String  @default("v1") // allows prompt iteration tracking
-  inputTokens     Int     @default(0)
-  outputTokens    Int     @default(0)
+  aiModel       String // model string used for transparency
+  promptVersion String @default("v1") // allows prompt iteration tracking
+  inputTokens   Int    @default(0)
+  outputTokens  Int    @default(0)
 
   @@map("analyses")
 }
@@ -114,9 +114,9 @@ model Review {
   updatedAt    DateTime       @updatedAt
 
   // ── Supervisor overrides (null = accept AI value) ──
-  contentOverride      Int?    // 1 | 2 | 3
-  facilitationOverride Int?    // 1 | 2 | 3
-  safetyOverride       Int?    // 1 | 2 | 3
+  contentOverride      Int? // 1 | 2 | 3
+  facilitationOverride Int? // 1 | 2 | 3
+  safetyOverride       Int? // 1 | 2 | 3
   riskOverride         RiskFlag? // supervisor override for the AI's risk assessment
 
   // ── Supervisor notes ──
@@ -129,11 +129,11 @@ model Review {
 // ─── Enums ───────────────────────────────────────────────────────────────────
 
 enum SessionStatus {
-  PENDING   // transcript loaded, not yet analysed
+  PENDING // transcript loaded, not yet analysed
   PROCESSED // AI analysis complete, awaiting Supervisor review
-  FLAGGED   // AI detected RISK — needs urgent attention
-  SAFE      // Supervisor confirmed SAFE
-  REVIEWED  // Supervisor has submitted a review (may be validated or rejected)
+  FLAGGED // AI detected RISK — needs urgent attention
+  SAFE // Supervisor confirmed SAFE
+  REVIEWED // Supervisor has submitted a review (may be validated or rejected)
 }
 
 enum RiskFlag {
@@ -143,5 +143,5 @@ enum RiskFlag {
 
 enum ReviewDecision {
   VALIDATED // Supervisor agrees with the AI findings
-  REJECTED  // Supervisor disagrees — overrides applied
+  REJECTED // Supervisor disagrees — overrides applied
 }

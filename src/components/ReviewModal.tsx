@@ -230,7 +230,7 @@ export function ReviewModal({
               maxLength={1000}
               rows={3}
               className="input resize-none"
-              placeholder="e.g. The AI flagged a quote as risky, but in context it was the Fellow redirecting the participant appropriately…"
+              placeholder="e.g. The AI flagged a quote as risky, but in context it was the Facilitator redirecting the participant appropriately…"
             />
             <p className="mt-1 text-right text-xs text-slate-400">
               {note.length} / 1000

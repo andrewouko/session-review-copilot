@@ -20,10 +20,10 @@ import { db } from "@/lib/db";
 
 const mockSession = {
   id: "session-1",
-  transcript: "Fellow: Good morning everyone...",
+  transcript: "Facilitator: Good morning everyone...",
   status: "PROCESSED",
   date: new Date("2024-01-15"),
-  fellow: { id: "fellow-1", name: "Sarah Mwangi" },
+  facilitator: { id: "facilitator-1", name: "Sarah Mwangi" },
   analysis: {
     id: "analysis-1",
     riskFlag: "SAFE",
@@ -59,7 +59,7 @@ describe("GET /api/sessions/[id]", () => {
     vi.mocked(requireAuth).mockResolvedValue({
       supervisorId: "sup-1",
       name: "Test Supervisor",
-      email: "supervisor@shamiri.org",
+      email: "supervisor@example.com",
       iat: 0,
     });
     vi.mocked(db.session.findUnique).mockResolvedValue(null);
@@ -75,7 +75,7 @@ describe("GET /api/sessions/[id]", () => {
     vi.mocked(requireAuth).mockResolvedValue({
       supervisorId: "sup-1",
       name: "Test Supervisor",
-      email: "supervisor@shamiri.org",
+      email: "supervisor@example.com",
       iat: 0,
     });
     vi.mocked(db.session.findUnique).mockResolvedValue(mockSession as never);

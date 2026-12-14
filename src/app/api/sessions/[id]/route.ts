@@ -14,7 +14,7 @@ export async function GET(
     const session = await db.session.findUnique({
       where: { id },
       include: {
-        fellow: { select: { id: true, name: true } },
+        facilitator: { select: { id: true, name: true } },
         analysis: true,
         review: {
           include: {

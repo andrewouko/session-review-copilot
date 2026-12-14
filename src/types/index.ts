@@ -9,7 +9,7 @@ export type MetricRating = "Missed" | "Partial" | "Complete" | "Poor" | "Adequat
 
 // ─── Session ─────────────────────────────────────────────────────────────────
 
-export interface Fellow {
+export interface Facilitator {
   id: string;
   name: string;
 }
@@ -19,7 +19,7 @@ export interface SessionSummary {
   groupId: string;
   date: string;
   status: SessionStatus;
-  fellow: Fellow;
+  facilitator: Facilitator;
   analysis: AnalysisSummary | null;
   review: ReviewSummary | null;
 }

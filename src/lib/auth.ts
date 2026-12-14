@@ -5,7 +5,7 @@ import { SESSION_MAX_AGE, SessionPayload, verifySessionToken } from "./session";
 export type { SessionPayload } from "./session";
 export { createSessionToken, verifySessionToken } from "./session";
 
-const SESSION_COOKIE = "shamiri_session";
+const SESSION_COOKIE = "review_session";
 
 // ─── Cookie Helpers ───────────────────────────────────────────────────────────
 

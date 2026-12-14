@@ -22,7 +22,7 @@ export async function proxy(req: NextRequest) {
   }
 
   // Verify session cookie
-  const token = req.cookies.get("shamiri_session")?.value;
+  const token = req.cookies.get("review_session")?.value;
   console.log("[Middleware] Checking auth for path:", pathname, "Token present:", !!token);
   if (!token) {
     return NextResponse.redirect(new URL("/login", req.url));
@@ -31,7 +31,7 @@ export async function proxy(req: NextRequest) {
   const session = await verifySessionToken(token);
   if (!session) {
     const response = NextResponse.redirect(new URL("/login", req.url));
-    response.cookies.delete("shamiri_session");
+    response.cookies.delete("review_session");
     return response;
   }
 

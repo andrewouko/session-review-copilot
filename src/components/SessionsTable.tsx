@@ -9,7 +9,7 @@ interface SessionRow {
   groupId: string;
   date: Date;
   status: string;
-  fellow: { name: string };
+  facilitator: { name: string };
   analysis: {
     riskFlag: string;
     contentScore: number;
@@ -38,7 +38,7 @@ export function SessionsTable({ sessions }: Readonly<Props>) {
         <thead>
           <tr className="border-b border-slate-200 bg-slate-50 text-left">
             <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Fellow
+              Facilitator
             </th>
             <th className="px-6 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
               Group
@@ -82,7 +82,7 @@ function SessionRow({ session }: Readonly<{ session: SessionRow }>) {
       className={`transition hover:bg-slate-50 ${isRisk ? "bg-red-50/50" : ""}`}
     >
       <td className="px-6 py-4 font-medium text-slate-800">
-        {session.fellow.name}
+        {session.facilitator.name}
         {isRisk && (
           <span className="ml-2 inline-flex items-center gap-1 rounded bg-red-100 px-1.5 py-0.5 text-xs font-bold text-red-700">
             <ExclamationTriangleIcon className="h-3 w-3" />
@@ -124,7 +124,7 @@ function SessionRow({ session }: Readonly<{ session: SessionRow }>) {
       <td className="px-6 py-4">
         <Link
           href={`/sessions/${session.id}`}
-          className="text-xs font-medium text-shamiri-green hover:underline"
+          className="text-xs font-medium text-brand hover:underline"
         >
           Review →
         </Link>
